@@ -1,9 +1,9 @@
-# Canada Trip PWA
+# Tripwise Travel Guide PWA
 
 ## Software Requirements Specification (SRS)
 
-**Status:** Validated product direction
-**Date:** 2026-08-27
+**Status:** Active product specification
+**Last updated:** 2026-12-28
 **Product:** Mobile-first Progressive Web App
 
 ## 1. Product Philosophy
@@ -26,7 +26,7 @@ The product follows a KISS approach and an Apple-inspired UX philosophy: clarity
 Product / Engine: tripwise
 GitHub Repository: tripwise
 Package / Project: tripwise
-Current Application Brand: Voya
+Current Application Brand: Volala
 ```
 
 `tripwise` is a white-label travel-guide product/engine. The displayed application brand is deployment/configuration-specific and must not be hardcoded into the application code.
@@ -34,8 +34,8 @@ Current Application Brand: Voya
 The current deployment uses:
 
 ```text
-Brand: Voya
-Netlify: voya.netlify.app
+Brand: Volala
+Netlify: volala.netlify.app
 ```
 
 The brand configuration must remain minimal and static for MVP. Do not introduce a complex white-label platform, CMS, backend, tenant system, or runtime branding service.
@@ -55,14 +55,14 @@ tripwise engine
       ↓
 static brand configuration
       ↓
-Voya deployment
+Volala deployment
 ```
 
 Brand configuration may contain the application name and other presentation-level brand values required by the UI.
 
 Brand configuration must not contain itinerary decisions or business logic.
 
-The application must not contain Voya-specific product logic. Voya is the current brand, not the application architecture.
+The application must not contain Volala-specific product logic. Volala is the current brand, not the application architecture.
 
 ## 2. Scope
 
@@ -1071,9 +1071,10 @@ No excessive component/pixel testing.
 
 The complete sequential roadmap, reusable quality-gate process, and development/release governance are maintained in [`DEVELOPMENT_ROADMAP.md`](./DEVELOPMENT_ROADMAP.md). This SRS defines product requirements and does not define the Git process; roadmap status is recorded in that document.
 
-Current phase: **Phase 1 — DATA MODEL & RUNTIME CONTRACT**.
-
-Phase 0 automated and manual validation passed, and Gate 0 passed. For Phase 1, implementation, DATA validation, unit tests, production build, old schema reference checks, and DATA file checks passed; manual validation and Gate 1 are pending.
+The current production release is `0.11.0`, deployed at
+[`https://volala.netlify.app/`](https://volala.netlify.app/). It includes the
+Canada 2026, Halkidiki 2026, and Istanbul 2026/2027 itineraries. The complete
+phase and release status is maintained in [`DEVELOPMENT_ROADMAP.md`](./DEVELOPMENT_ROADMAP.md).
 
 A phase cannot be considered complete until its applicable automated, manual, regression, and acceptance checks pass.
 
