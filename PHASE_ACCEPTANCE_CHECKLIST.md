@@ -178,7 +178,6 @@ Phase 2 remains version `0.2.0` on its Phase Branch. The next Phase version,
 - [x] Phase 5 formally accepted
 - [x] Gate 5: Utility UX PASS
 - [x] Phase 5 completed and ready for the next phase
-- [x] Phase 6 has not started
 
 ## Phase 6 — Local Persistence
 
@@ -251,7 +250,6 @@ Phase 2 remains version `0.2.0` on its Phase Branch. The next Phase version,
 - [x] Phase 7 acceptance complete
 - [x] Gate 7: Offline/PWA PASS
 - [x] Version `0.7.0`
-- [x] Phase 8 has not started
 
 ## Automated
 
@@ -277,15 +275,15 @@ Phase 2 remains version `0.2.0` on its Phase Branch. The next Phase version,
 - [ ] No known blocking defects
 - [ ] No undocumented product behavior introduced
 - [ ] No undocumented DATA fields introduced
-- [ ] Development was performed on the dedicated Phase Branch
-- [ ] Any Task Branches were merged into the Phase Branch, not directly into `master`
-- [ ] The Phase Branch was created from the latest accepted `master` state
+- [ ] Development started from the latest `master` on a short-lived branch
 - [ ] Git/branch and Pull Request requirements satisfied
 - [ ] GitHub Actions Quality Gate passes
 - [ ] Required documentation updated
 - [ ] All Phase Quality Gate requirements passed before merge
-- [ ] The Phase Branch was squash-merged into `master`
-- [ ] The Phase Branch can be deleted after successful merge
+- [ ] Pull Request was merged into `master`
+- [ ] Short-lived branch was deleted after successful merge
+- [ ] Version bump included when shipped behavior changed;
+      documentation-only changes do not require one
 - [ ] Phase marked PASS
 
 A phase must not be closed until all applicable checks pass.

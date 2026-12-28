@@ -68,9 +68,9 @@ Application Brand: Volala
 Deployment: volala.netlify.app
 ```
 
-The production site is reachable at `https://volala.netlify.app/`; its
-currently deployed bundle remains the pre-Phase-1 Voya version until the
-Phase 1 branch is published and deployed.
+The production site is reachable at `https://volala.netlify.app/` and runs
+version `0.11.0`. Its DATA manifest contains Canada 2026, Halkidiki 2026, and
+Istanbul 2026/2027.
 
 The application brand is configuration-driven and must not be hardcoded into core application logic.
 
@@ -81,7 +81,7 @@ tripwise
    ↓
 brand configuration
    ↓
-Voya
+Volala
 ```
 
 A future deployment could use a different brand without changing the core application.
@@ -113,20 +113,13 @@ A phase can be closed only after:
 - acceptance criteria pass;
 - no known blocking defects remain.
 
-Current phase: **Phase 5 — SEARCH, SETTINGS, AND LOCALIZATION — COMPLETED;
-READY FOR THE NEXT PHASE**.
+Current production release: **`0.11.0`**, deployed at
+[`https://volala.netlify.app/`](https://volala.netlify.app/).
 
-Phase 5 is formally accepted on
-`phase/5-search-settings-localization` at version `0.5.0`. It includes
-active-itinerary search, Settings, RO/EN language persistence, and a compact
-install-awareness prompt that explains the offline benefit and links to
-Settings. The prompt is informational only; the existing Settings → PWA
-Install control remains the canonical mechanism that performs installation.
-The prompt resolves its visible application name from `brand.name`; the
-primary bottom navigation uses comfortable mobile touch targets and the
-canonical `public/icon.svg` asset is referenced by the favicon and manifest.
-Gate 5: Utility UX PASS. Desktop, mobile, and real PWA installation manual
-validation passed; Phase 6 has not started.
+The deployed DATA manifest includes Canada 2026, Halkidiki 2026, and Istanbul
+2026/2027. The live deployment was smoke-checked after the Istanbul feature
+merged on 2026-12-28. Historical phase status and the next roadmap milestones
+are recorded in [`DEVELOPMENT_ROADMAP.md`](./DEVELOPMENT_ROADMAP.md).
 
 No later phase should be used to bypass an unresolved quality gate.
 
@@ -682,17 +675,18 @@ GitHub Actions runs the same `npm run verify` quality gate for every push and pu
 
 ## Git Governance
 
-Tripwise uses lightweight GitHub Flow with a dedicated `phase/*` branch for
-every Development Phase. Each Phase Branch starts from the latest accepted
-`master` state. Optional short-lived `feature/*`, `fix/*`, `test/*`,
-`refactor/*`, `chore/*`, `docs/*`, `perf/*`, `build/*`, and `ci/*` Task
-Branches must merge into their Phase Branch, never directly into `master`.
-After the Phase Quality Gate passes, the Phase Branch is squash-merged into
-`master` and deleted.
+Tripwise uses lightweight GitHub Flow. Create a short-lived branch from the
+latest `master`, make a focused change, run `npm run verify`, and open a pull
+request back to `master`. Development Phases are roadmap milestones; a
+separate `phase/*` branch is optional. Delete the short-lived branch after
+the pull request is merged.
 
-Use lowercase, descriptive, hyphen-separated branch names, Conventional
-Commits, and `npm run verify` before pushing. The complete branching, merge,
-release, and GitHub protection policy is maintained in the
+Use lowercase, descriptive, hyphen-separated branch names and Conventional
+Commits. Bump the package version in the same pull request when shipped
+behavior changes: MINOR for backward-compatible features, PATCH for fixes or
+maintenance, and MAJOR for breaking changes. Documentation-only changes do
+not require a version bump. The complete branching, merge, release, and
+GitHub protection policy is maintained in the
 [Git Governance section of the development roadmap](./DEVELOPMENT_ROADMAP.md#git-governance).
 
 ---

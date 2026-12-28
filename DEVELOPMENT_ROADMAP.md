@@ -6,8 +6,13 @@ A phase is not complete when implementation is finished. A phase can be closed o
 
 ## Current Status
 
-Current phase: **Phase 7 — PWA AND OFFLINE — ACCEPTED; AWAITING PR
-PREPARATION**
+Production release: **`0.11.0`**, deployed at
+[`https://volala.netlify.app/`](https://volala.netlify.app/).
+
+PR [#16](https://github.com/emerald2k/tripwise/pull/16) merged on 2026-12-28.
+The production manifest contains Canada 2026, Halkidiki 2026, and Istanbul
+2026/2027. The maintainer confirmed the post-deployment smoke check on
+2026-12-28; Gate 12 is PASS.
 
 Phase 0:
 
@@ -93,8 +98,7 @@ Phase 5:
 - production dependency audit completed with two existing moderate React
   Router advisories; no dependency changes required;
 - no DATA or schema changes and no known blocking defects;
-- Gate 5: Utility UX PASS;
-- Phase 5 is complete and ready for the next phase; Phase 6 has not started.
+- Gate 5: Utility UX PASS.
 
 Phase 6:
 
@@ -171,146 +175,51 @@ Every phase must satisfy:
 
 ## Git Governance
 
-Tripwise uses a lightweight GitHub Flow model with short-lived branches.
-`master` is the stable, releasable, and only permanent development branch.
-Development must not happen directly on `master`. All other branches are
-deleted after merge.
+Tripwise uses lightweight GitHub Flow. `master` is the stable, releasable
+branch. Start each focused change from the latest `master` state on a
+short-lived branch; phases are planning milestones and do not require their
+own Git branches.
 
-Every Development Phase must be implemented on its own dedicated Phase
-Branch. A Phase Branch is created from the latest accepted state of `master`.
-All work belonging to that Phase is completed on the Phase Branch, either
-directly or through optional short-lived Task Branches.
-
-Phase Branches use this naming convention:
-
-```text
-phase/<phase-number>-<short-name>
-```
-
-Examples include `phase/0-foundation`, `phase/1-data-contract`,
-`phase/2-domain-behavior`, `phase/3-navigation`, `phase/4-core-ux`,
-`phase/5-persistence`, `phase/6-pwa`, `phase/7-production-readiness`, and
-`phase/8-release`.
-
-Task Branches are optional and use these prefixes:
-
-```text
-feature/*
-fix/*
-test/*
-refactor/*
-chore/*
-docs/*
-perf/*
-build/*
-ci/*
-```
-
-Branch names must be lowercase, short, descriptive, and hyphen-separated.
-Examples include `feature/compact-timeline`, `fix/empty-itinerary`,
-`test/timeline-e2e`, `chore/ci-quality-gate`, `docs/development-roadmap`, and
-`refactor/app-components`. Task Branches must be merged into their
-corresponding Phase Branch, never directly into `master`. Do not introduce a
-permanent `develop` branch, release branches, or hotfix branches.
-
-Commits use Conventional Commits. Approved types are `feat`, `fix`, `chore`,
-`docs`, `test`, `refactor`, `perf`, `build`, `ci`, and `revert`. Commitlint
-validates commit messages locally. Messages must be specific and focused;
-vague messages such as `changes`, `update`, `stuff`, `misc`, or `work` are
-not acceptable.
+Use lowercase, descriptive, hyphen-separated branch names. Common prefixes
+include `feature/*`, `fix/*`, `test/*`, `refactor/*`, `chore/*`, `docs/*`,
+`perf/*`, `build/*`, and `ci/*`. Commits use specific Conventional Commit
+messages. Commitlint validates commit messages locally.
 
 The standard change flow is:
 
 ```text
-master
+latest master
     ↓
-create dedicated Phase Branch
+short-lived change branch
     ↓
-implement Phase
-    ↓
-optional Task Branches
-    ↓
-merge Task Branches into Phase Branch
-    ↓
-automated validation
-    ↓
-manual validation
-    ↓
-fix defects
-    ↓
-automated regression validation
-    ↓
-manual regression validation
-    ↓
-acceptance review
+automated and manual validation as appropriate
     ↓
 npm run verify
     ↓
-GitHub Actions Quality Gate
+Pull Request to master
     ↓
-Phase accepted
+GitHub Actions Quality Gate and review
     ↓
-Squash Merge Phase Branch into master
+merge, preferably squash
     ↓
-delete branch
+delete the short-lived branch
     ↓
-release if applicable
-    ↓
-create next Phase Branch from accepted master
+Netlify deploys master
 ```
 
-A Phase Branch must not be merged into `master` before its Quality Gate has
-passed. Phase Branches are temporary and must be deleted after successful
-merge. Task Branches are optional temporary workspaces for individual
-features, fixes, tests, refactors, or other focused changes.
+The local hooks have focused responsibilities: `pre-commit` runs
+`lint-staged`, `commit-msg` runs Commitlint, and `pre-push` runs
+`npm run verify`. Husky does not replace the GitHub Actions Quality Gate.
 
-The local hooks have focused responsibilities:
+Use Semantic Versioning (`MAJOR.MINOR.PATCH`) from `package.json`. Include a
+version bump in the same Pull Request when shipped behavior changes: MINOR
+for backward-compatible features, PATCH for fixes and maintenance, and
+MAJOR for breaking changes. Documentation-only changes do not require a
+version bump. Do not create release branches.
 
-- `pre-commit` runs `lint-staged`;
-- `commit-msg` runs Commitlint;
-- `pre-push` runs `npm run verify`.
-
-Husky is a local quality mechanism and does not replace the GitHub Actions
-Quality Gate.
-
-The preferred merge strategy is **squash merge**. It keeps `master` readable
-while preserving the detailed development history in the Pull Request and
-short-lived branch.
-
-Releases use Semantic Versioning (`MAJOR.MINOR.PATCH`) and must be created
-from green `master`. The version is sourced from `package.json` and changes
-only when an accepted Phase Branch is merged into `master`: a normal Phase
-acceptance increments MINOR, non-Phase bug fixes or maintenance increment
-PATCH, and intentionally breaking changes increment MAJOR. Commits made on a
-Phase Branch and creating a Phase Branch do not change the version. Releases
-should be frequent and should not use release branches.
-
-Phases, Phase Branches, Task Branches, and releases are different concepts:
-
-- a **Phase** is a product/development milestone;
-- a **Phase Branch** is the dedicated Git workspace for that Phase;
-- a **Task Branch** is an optional short-lived workspace for focused work;
-- a **Release** is a versioned product state created from accepted `master`.
-
-For example, Phase 3 uses `phase/3-navigation`, with optional
-`feature/compact-timeline` and `test/timeline-e2e` branches merged into it.
-After the Phase Quality Gate passes, the Phase Branch is squash-merged into
-`master`, deleted, and a later release may be created.
-
-The GitHub repository should manually protect `master` by requiring Pull
-Requests, the GitHub Actions Quality Gate, and an up-to-date branch where
-appropriate. Direct pushes and force pushes should be disabled, branch
-deletion should be disabled for `master`, and administrators should not
-routinely bypass required checks. These settings are repository
-administration tasks and are not configured automatically by this project.
-
-Because the project currently has no meaningful published Git history, the
-initial repository history must be created incrementally rather than through
-one large bulk commit. The first commit should establish the appropriate
-project foundation. Later commits should introduce documentation, DATA/domain
-implementation, testing, quality tooling, Git hooks, CI, and other milestones
-in logical stages. This principle does not prescribe commit hashes or claim
-that future commits already exist.
+Protect `master` by requiring Pull Requests and the GitHub Actions Quality
+Gate. Disable direct and force pushes where repository settings allow. These
+settings are managed in GitHub and are not configured by this project.
 
 ## Phase 0. Project Foundation
 
@@ -741,7 +650,7 @@ Scope:
 - production build;
 - production environment configuration;
 - production branding;
-- Voya configuration;
+- brand configuration;
 - Netlify configuration;
 - SPA fallback;
 - Service Worker production behavior;
@@ -767,7 +676,7 @@ Gate 10: Production Ready.
 
 ## Phase 11. Production Deployment
 
-Milestone: Voya is live.
+Milestone: Volala is live.
 
 Deployment flow:
 
@@ -776,13 +685,13 @@ GitHub
    ↓
 Netlify
    ↓
-Voya
+Volala
 ```
 
 Current deployment target:
 
 ```text
-https://voya.netlify.app
+https://volala.netlify.app
 ```
 
 Post-deployment checks:
@@ -802,7 +711,7 @@ Post-deployment checks:
 - Share/Copy Link;
 - no development diagnostics exposed.
 
-Gate 11: Production PASS.
+Gate 11: Production PASS. Release `0.11.0` deployed on 2026-12-28.
 
 ## Phase 12. Post-Production Verification
 
@@ -840,3 +749,6 @@ Redeploy
 ```
 
 Production deployment success alone does not mean the project is complete.
+
+Gate 12: Post-Production Verification PASS. The maintainer confirmed the live
+smoke check on 2026-12-28.
