@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import {
+  activityItemSchema,
   citySchema,
   itemSchema,
   itinerarySchema,
@@ -11,7 +12,7 @@ import canadaItinerary from '../../data/itineraries/canada-2026.json'
 import halkidikiItinerary from '../../data/itineraries/halkidiki-2026.json'
 import { localDate } from './date'
 import {
-  activeLocationItems,
+  activeTimelineItems,
   currentItem,
   dayProgress,
   nextItem,
@@ -49,7 +50,7 @@ const journey = {
   destinationArrivalDate: '2026-08-27',
 }
 
-describe('active Location Item intervals', () => {
+describe('active timeline item intervals', () => {
   const intervalDay = {
     date: '2026-08-27',
     items: [
@@ -65,6 +66,13 @@ describe('active Location Item intervals', () => {
         title: 'Transfer',
         startTime: '08:30',
         transport: { mode: 'walk' as const },
+      },
+      {
+        itemId: 'activity',
+        title: 'Free time',
+        startTime: '09:00',
+        durationMinutes: 30,
+        progress: true,
       },
       {
         itemId: 'location-b',
@@ -87,18 +95,18 @@ describe('active Location Item intervals', () => {
 
   it('uses the next Location start time before final-duration fallback', () => {
     expect(
-      activeLocationItems(intervalDay, at(8, 0)).map((item) => item.itemId),
+      activeTimelineItems(intervalDay, at(8, 0)).map((item) => item.itemId),
     ).toEqual(['location-a'])
     expect(
-      activeLocationItems(intervalDay, at(9, 29)).map((item) => item.itemId),
-    ).toEqual(['location-a'])
+      activeTimelineItems(intervalDay, at(9, 29)).map((item) => item.itemId),
+    ).toEqual(['activity'])
     expect(
-      activeLocationItems(intervalDay, at(10, 0)).map((item) => item.itemId),
+      activeTimelineItems(intervalDay, at(10, 0)).map((item) => item.itemId),
     ).toEqual(['location-b'])
     expect(
-      activeLocationItems(intervalDay, at(11, 30)).map((item) => item.itemId),
+      activeTimelineItems(intervalDay, at(11, 30)).map((item) => item.itemId),
     ).toEqual(['location-c'])
-    expect(activeLocationItems(intervalDay, at(12, 0))).toEqual([])
+    expect(activeTimelineItems(intervalDay, at(12, 0))).toEqual([])
   })
 
   it('does not infer an interval for a final Location without a valid duration', () => {
@@ -106,7 +114,7 @@ describe('active Location Item intervals', () => {
       ...intervalDay,
       items: intervalDay.items.slice(0, -1),
     } satisfies Day
-    expect(activeLocationItems(withoutFinalDuration, at(11, 30))).toEqual([])
+    expect(activeTimelineItems(withoutFinalDuration, at(11, 30))).toEqual([])
   })
 })
 
@@ -140,7 +148,7 @@ const behaviorDay: Day = {
 }
 
 describe('itinerary domain rules', () => {
-  it('discriminates location and transport items using canonical fields', () => {
+  it('discriminates location, transport, and activity items', () => {
     expect(
       itemSchema.parse({
         itemId: 'location',
@@ -157,13 +165,34 @@ describe('itinerary domain rules', () => {
         transport: { mode: 'walk' },
       }),
     ).toHaveProperty('transport')
+    const activity = {
+      itemId: 'break',
+      title: 'Free time',
+      startTime: '11:00',
+      durationMinutes: 60,
+      progress: true,
+    }
+    expect(activityItemSchema.parse(activity)).toEqual(activity)
+    expect(itemSchema.parse(activity)).toEqual(activity)
+    expect(
+      itemSchema.parse({
+        itemId: 'ferry',
+        title: 'Ferry crossing',
+        startTime: '12:00',
+        transport: { mode: 'ferry', durationMinutes: 25 },
+        progress: true,
+      }),
+    ).toHaveProperty('transport.mode', 'ferry')
     expect(() =>
+      activityItemSchema.parse({ ...activity, locationId: 'place' }),
+    ).toThrow()
+    expect(
       itemSchema.parse({
         itemId: 'invalid',
         title: 'Invalid',
         startTime: '10:00',
       }),
-    ).toThrow()
+    ).toHaveProperty('title', 'Invalid')
     expect(() =>
       itinerarySchema.parse({
         id: 'trip',
@@ -194,13 +223,22 @@ describe('itinerary domain rules', () => {
         transport: { mode: 'walking' },
       }),
     ).toThrow()
-    expect(() =>
+    expect(
       itemSchema.parse({
         itemId: 'ride',
         title: 'Walk',
         startTime: '10:30',
         transport: { mode: 'walk' },
         progress: true,
+      }),
+    ).toHaveProperty('progress', true)
+    expect(() =>
+      itemSchema.parse({
+        itemId: 'ride',
+        title: 'Walk',
+        startTime: '10:30',
+        transport: { mode: 'walk' },
+        progress: false,
       }),
     ).toThrow()
     expect(() =>
@@ -256,6 +294,9 @@ describe('itinerary domain rules', () => {
       flightWithStatusUrl,
     )
     expect(transportSchema.parse(existingNonFlight)).toEqual(existingNonFlight)
+    expect(
+      transportSchema.parse({ mode: 'ferry', durationMinutes: 25 }),
+    ).toEqual({ mode: 'ferry', durationMinutes: 25 })
     expect(() =>
       transportSchema.parse({
         ...existingFlight,
@@ -304,6 +345,13 @@ describe('itinerary domain rules', () => {
   })
 
   it('validates existing Halkidiki DATA unchanged', () => {
+    expect(itinerarySchema.parse(halkidikiItinerary)).toEqual(
+      halkidikiItinerary,
+    )
+  })
+
+  it('preserves the existing Canada and Halkidiki itineraries under the expanded Item schema', () => {
+    expect(itinerarySchema.parse(canadaItinerary)).toEqual(canadaItinerary)
     expect(itinerarySchema.parse(halkidikiItinerary)).toEqual(
       halkidikiItinerary,
     )

@@ -783,6 +783,9 @@ test('reloads the application shell and cached manifest DATA while offline', asy
   context,
 }) => {
   await page.goto('/')
+  await page.evaluate(async () => {
+    await navigator.serviceWorker.ready
+  })
   const itinerary = await page.evaluate(async () => {
     const manifest = await fetch('/data/manifest.json').then((response) =>
       response.json(),

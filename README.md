@@ -759,19 +759,25 @@ Days
   ↓
 Items
   ├── Location Item → locationId → City DATA
-  └── Transport Item → transport
+  ├── Transport Item → transport
+  └── Activity Item → scheduled activity without a location or transport
 ```
 
-`tripwise` is the white-label engine. Itinerary DATA is authored outside the runtime application. For the current deployment, the generated trip is `Canada 2026` and the application brand is `Volala`.
+`tripwise` is the white-label engine. Itinerary DATA is authored outside the runtime application. The current DATA package includes `Canada 2026`, `Halkidiki 2026`, and `Istanbul Revelion 2026/2027`; the application brand is `Volala`.
 
 ```text
 data/
 ├── manifest.json
 ├── itineraries/
-│   └── canada-2026.json
+│   ├── canada-2026.json
+│   ├── halkidiki-2026.json
+│   └── istanbul-2026-2027.json
 └── cities/
     ├── montreal.json
-    └── quebec-city.json
+    ├── quebec-city.json
+    ├── halkidiki.json
+    ├── thessaloniki.json
+    └── istanbul.json
 ```
 
 # JSON DATA Structure
@@ -825,7 +831,7 @@ itinerary day and cannot be after destination arrival.
 }
 ```
 
-`progress` is optional but, when present, must be `true`. It is the only way a location item becomes progress-trackable.
+`progress` is optional but, when present, must be `true`. It makes the item progress-trackable. `progress: false` is not allowed.
 
 ## Transport Item
 
@@ -842,7 +848,7 @@ itinerary day and cannot be after destination arrival.
 }
 ```
 
-Transport items never have `locationId` or `progress`.
+Transport items never have `locationId`. They may have `progress: true`.
 `flightStatusUrl` is an optional valid external URL for `flight` transport only.
 
 Allowed modes:
@@ -856,9 +862,29 @@ tram
 taxi
 car
 flight
+ferry
 ```
 
 Distance and duration are optional when the source guide does not provide numeric values.
+
+## Activity Item
+
+An Activity Item is a scheduled time block without a known location or
+transport details.
+
+```json
+{
+  "itemId": "istanbul-break-01",
+  "startTime": "13:00",
+  "title": "Timp liber",
+  "durationMinutes": 60,
+  "progress": true
+}
+```
+
+Required: `itemId`, `startTime`, and `title`.
+
+Optional: positive integer `durationMinutes` and `progress: true`.
 
 ## Location
 
@@ -1508,16 +1534,16 @@ All applicable Location Item actions remain in one horizontal row across
 supported viewport widths. Location Share is intentionally a minimal,
 transparent icon action.
 
-## Active Location Items
+## Active Timeline Items
 
-A Location Item's temporary active state starts at its explicit `startTime`
-and ends exclusively at the next Location Item's `startTime` on the same day.
-For the final Location Item only, a valid `durationMinutes` value supplies the
-end boundary. Transport Items are ignored. All simultaneously active Location
-Items are highlighted, while the first in DATA order is the one automatic
-scroll target; no active item means no automatic scroll. Active state is not
-persisted, and explicit Search navigation takes priority over automatic
-scrolling.
+Location and Activity Items can have a temporary active state. It starts at an
+item's explicit `startTime` and ends exclusively at the next Location or
+Activity Item's `startTime` on the same day. For the final timed item, a valid
+`durationMinutes` value supplies the end boundary. Transport Items are ignored.
+All simultaneously active items are highlighted, while the first in DATA order
+is the one automatic scroll target; no active item means no automatic scroll.
+Active state is not persisted, and explicit Search navigation takes priority
+over automatic scrolling.
 
 ---
 

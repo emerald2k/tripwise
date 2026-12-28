@@ -17,7 +17,7 @@ import {
 import { localDate } from './domain/date'
 import { formatDurationMinutes } from './domain/duration'
 import {
-  activeLocationItems,
+  activeTimelineItems,
   currentItem,
   dayProgress,
   deriveItineraryDayMetadata,
@@ -495,7 +495,7 @@ function DayView({
   const highlightedRef = useRef<HTMLDivElement>(null)
   const evaluationTime = now ?? new Date()
   const current = today ? currentItem(day, statuses, evaluationTime) : null
-  const activeItems = activeLocationItems(day, evaluationTime)
+  const activeItems = activeTimelineItems(day, evaluationTime)
   const firstActiveItemId = activeItems[0]?.itemId
   useEffect(() => {
     if (!today) return
@@ -572,11 +572,10 @@ function DayView({
             'locationId' in item
               ? getRuntimeData().locations.get(item.locationId)
               : undefined
-          const supportsProgress =
-            'locationId' in item && item.progress === true
-          const hasLocationActions =
+          const supportsProgress = item.progress === true
+          const hasItemActions =
             supportsProgress || Boolean(location?.googleMapsUrl)
-          const status = 'progress' in item ? statuses[item.itemId] : undefined
+          const status = supportsProgress ? statuses[item.itemId] : undefined
           const duration =
             'durationMinutes' in item
               ? formatDurationMinutes(item.durationMinutes)
@@ -667,7 +666,7 @@ function DayView({
                       )}
                   </div>
                 </div>
-                {hasLocationActions && (
+                {hasItemActions && (
                   <div className="item-actions">
                     {supportsProgress &&
                       (status ? (

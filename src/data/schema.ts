@@ -9,6 +9,7 @@ export const transportModeSchema = z.enum([
   'taxi',
   'car',
   'flight',
+  'ferry',
 ])
 
 export const locationCategorySchema = z.enum([
@@ -63,14 +64,27 @@ export const locationItemSchema = strict({
   progress: z.literal(true).optional(),
 })
 
+export const activityItemSchema = strict({
+  itemId: z.string().min(1),
+  startTime: timeSchema,
+  title: z.string().min(1),
+  durationMinutes: z.number().int().positive().optional(),
+  progress: z.literal(true).optional(),
+})
+
 export const transportItemSchema = strict({
   itemId: z.string().min(1),
   startTime: timeSchema,
   title: z.string().min(1),
   transport: transportSchema,
+  progress: z.literal(true).optional(),
 })
 
-export const itemSchema = z.union([locationItemSchema, transportItemSchema])
+export const itemSchema = z.union([
+  locationItemSchema,
+  transportItemSchema,
+  activityItemSchema,
+])
 
 export const daySchema = strict({
   date: dateSchema,
@@ -108,6 +122,7 @@ export type Day = z.infer<typeof daySchema>
 export type Item = z.infer<typeof itemSchema>
 export type LocationItem = z.infer<typeof locationItemSchema>
 export type TransportItem = z.infer<typeof transportItemSchema>
+export type ActivityItem = z.infer<typeof activityItemSchema>
 export type Location = z.infer<typeof locationSchema>
 export type City = z.infer<typeof citySchema>
 export type Manifest = z.infer<typeof manifestSchema>

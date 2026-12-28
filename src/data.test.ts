@@ -80,9 +80,11 @@ describe('runtime DATA delivery', () => {
 
     const data = await fetchRuntimeData(fetcher)
 
-    expect(data.datasets.itineraries.map((itinerary) => itinerary.id)).toEqual(
-      manifest.itineraries.map((itinerary) => itinerary.id),
-    )
+    expect(data.datasets.itineraries.map((itinerary) => itinerary.id)).toEqual([
+      'canada-2026',
+      'halkidiki-2026',
+      'istanbul-2026-2027',
+    ])
     expect(data.datasets.cities).toHaveLength(manifest.cities.length)
     for (const entry of manifest.itineraries)
       expect(data.itineraries.get(entry.id)).toBeDefined()

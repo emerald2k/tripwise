@@ -1,4 +1,10 @@
-import type { Day, Item, Journey, LocationItem } from '../data/schema'
+import type {
+  ActivityItem,
+  Day,
+  Item,
+  Journey,
+  LocationItem,
+} from '../data/schema'
 import type { Status } from './progress'
 import { localDate } from './date'
 
@@ -81,16 +87,16 @@ export function nextItem(
   )
 }
 
-export function activeLocationItems(day: Day, now = new Date()) {
+export function activeTimelineItems(day: Day, now = new Date()) {
   const currentMinutes = now.getHours() * 60 + now.getMinutes()
-  const locations = day.items.filter(
-    (item): item is LocationItem => 'locationId' in item,
+  const timedItems = day.items.filter(
+    (item): item is LocationItem | ActivityItem => !('transport' in item),
   )
 
-  return locations.filter((item, index) => {
+  return timedItems.filter((item, index) => {
     const start = timeToMinutes(item.startTime)
-    const nextStart = locations[index + 1]
-      ? timeToMinutes(locations[index + 1].startTime)
+    const nextStart = timedItems[index + 1]
+      ? timeToMinutes(timedItems[index + 1].startTime)
       : undefined
     const end =
       nextStart ??

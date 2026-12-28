@@ -1,0 +1,412 @@
+{
+  "id": "istanbul-2026-2027",
+  "name": "Istanbul Revelion 2026/2027",
+  "days": [
+    {
+      "date": "2026-12-28",
+      "title": "București → Istanbul · Plecare cu autocarul",
+      "items": [
+        {
+          "itemId": "1228-01-intalnire-monument-eroilor",
+          "startTime": "21:30",
+          "title": "Întâlnire grup și îmbarcare la Monumentul Eroilor Patriei",
+          "locationId": "istanbul-monumentul-eroilor-patriei",
+          "progress": true,
+          "durationMinutes": 30
+        },
+        {
+          "itemId": "1228-02-plecare-autocar-istanbul",
+          "startTime": "22:00",
+          "title": "Plecare autocar București → Istanbul",
+          "transport": {
+            "mode": "bus",
+            "durationMinutes": 600
+          }
+        }
+      ]
+    },
+    {
+      "date": "2026-12-29",
+      "title": "Ziua 1 · Sultanahmet, bazaruri și Bosfor",
+      "items": [
+        {
+          "itemId": "1229-01-sosire-si-checkin",
+          "startTime": "10:00",
+          "title": "Sosire estimativă în Istanbul, transfer și check-in / depozitare bagaje",
+          "durationMinutes": 90
+        },
+        {
+          "itemId": "1229-02-sultanahmet-square",
+          "startTime": "12:00",
+          "title": "Sultanahmet Square · orientare și plimbare",
+          "locationId": "istanbul-sultanahmet-square",
+          "progress": true,
+          "durationMinutes": 20
+        },
+        {
+          "itemId": "1229-03-blue-mosque",
+          "startTime": "12:20",
+          "title": "Blue Mosque · vizită",
+          "locationId": "istanbul-blue-mosque",
+          "progress": true,
+          "durationMinutes": 40
+        },
+        {
+          "itemId": "1229-04-wilhelm-fountain",
+          "startTime": "13:00",
+          "title": "German Fountain (Wilhelm II Fountain)",
+          "locationId": "istanbul-wilhelm-ii-fountain",
+          "progress": true,
+          "durationMinutes": 10
+        },
+        {
+          "itemId": "1229-05-hippodrome",
+          "startTime": "13:10",
+          "title": "Hippodrome of Constantinople",
+          "locationId": "istanbul-hippodrome",
+          "progress": true,
+          "durationMinutes": 25
+        },
+        {
+          "itemId": "1229-06-pranz",
+          "startTime": "13:40",
+          "title": "Pauză de prânz în zona Sultanahmet",
+          "durationMinutes": 60
+        },
+        {
+          "itemId": "1229-07-basilica-cistern",
+          "startTime": "14:45",
+          "title": "Basilica Cistern · vizită",
+          "locationId": "istanbul-basilica-cistern",
+          "progress": true,
+          "durationMinutes": 50
+        },
+        {
+          "itemId": "1229-08-walk-eminonu",
+          "startTime": "15:40",
+          "title": "Deplasare spre Eminönü",
+          "transport": {
+            "mode": "walk",
+            "durationMinutes": 20,
+            "distanceMeters": 1500
+          }
+        },
+        {
+          "itemId": "1229-09-spice-bazaar",
+          "startTime": "16:00",
+          "title": "Spice Bazaar · explorare și cumpărături",
+          "locationId": "istanbul-spice-bazaar",
+          "progress": true,
+          "durationMinutes": 45
+        },
+        {
+          "itemId": "1229-10-eminonu-pier",
+          "startTime": "16:50",
+          "title": "Eminönü Ferry Terminal · îmbarcare pentru croazieră",
+          "locationId": "istanbul-eminonu-pier",
+          "progress": true,
+          "durationMinutes": 15
+        },
+        {
+          "itemId": "1229-11-bosphorus-cruise",
+          "startTime": "17:05",
+          "title": "Croazieră pe Bosfor la apus · oră/operator de confirmat",
+          "locationId": "istanbul-bosphorus-cruise",
+          "progress": true,
+          "durationMinutes": 90
+        },
+        {
+          "itemId": "1229-12-karakoy-dinner",
+          "startTime": "19:00",
+          "title": "Cină în Karaköy",
+          "locationId": "istanbul-karakoy",
+          "progress": true,
+          "durationMinutes": 75
+        }
+      ]
+    },
+    {
+      "date": "2026-12-30",
+      "title": "Ziua 2 · Monumente imperiale, Galata și Taksim",
+      "items": [
+        {
+          "itemId": "1230-01-hagia-sophia",
+          "startTime": "09:00",
+          "title": "Hagia Sophia · vizită",
+          "locationId": "istanbul-hagia-sophia",
+          "progress": true,
+          "durationMinutes": 60
+        },
+        {
+          "itemId": "1230-02-topkapi-palace",
+          "startTime": "10:15",
+          "title": "Topkapı Palace · vizită",
+          "locationId": "istanbul-topkapi-palace",
+          "progress": true,
+          "durationMinutes": 120
+        },
+        {
+          "itemId": "1230-03-gulhane-park",
+          "startTime": "12:30",
+          "title": "Gülhane Park · plimbare",
+          "locationId": "istanbul-gulhane-park",
+          "progress": true,
+          "durationMinutes": 35
+        },
+        {
+          "itemId": "1230-04-lunch",
+          "startTime": "13:15",
+          "title": "Pauză de prânz",
+          "durationMinutes": 60
+        },
+        {
+          "itemId": "1230-05-suleymaniye",
+          "startTime": "14:30",
+          "title": "Süleymaniye Mosque",
+          "locationId": "istanbul-suleymaniye-mosque",
+          "progress": true,
+          "durationMinutes": 40
+        },
+        {
+          "itemId": "1230-06-to-galata",
+          "startTime": "15:20",
+          "title": "Deplasare spre Galata / Cornul de Aur",
+          "transport": {
+            "mode": "walk",
+            "durationMinutes": 25,
+            "distanceMeters": 1800
+          }
+        },
+        {
+          "itemId": "1230-07-galata-bridge",
+          "startTime": "15:45",
+          "title": "Galata Bridge · traversare și fotografii",
+          "locationId": "istanbul-galata-bridge",
+          "progress": true,
+          "durationMinutes": 25
+        },
+        {
+          "itemId": "1230-08-galata-tower",
+          "startTime": "16:20",
+          "title": "Galata Tower · exterior / zonă",
+          "locationId": "istanbul-galata-tower",
+          "progress": true,
+          "durationMinutes": 40
+        },
+        {
+          "itemId": "1230-09-to-istiklal",
+          "startTime": "17:05",
+          "title": "Deplasare spre İstiklal Avenue",
+          "transport": {
+            "mode": "walk",
+            "durationMinutes": 15,
+            "distanceMeters": 1000
+          }
+        },
+        {
+          "itemId": "1230-10-istiklal",
+          "startTime": "17:20",
+          "title": "İstiklal Avenue · plimbare și timp liber",
+          "locationId": "istanbul-istiklal-avenue",
+          "progress": true,
+          "durationMinutes": 60
+        },
+        {
+          "itemId": "1230-11-taksim",
+          "startTime": "18:30",
+          "title": "Taksim Square",
+          "locationId": "istanbul-taksim-square",
+          "progress": true,
+          "durationMinutes": 20
+        },
+        {
+          "itemId": "1230-12-dinner",
+          "startTime": "19:00",
+          "title": "Cină și timp liber în zona Taksim / Beyoğlu",
+          "durationMinutes": 90
+        }
+      ]
+    },
+    {
+      "date": "2026-12-31",
+      "title": "Ziua 3 · Partea asiatică și Revelion",
+      "items": [
+        {
+          "itemId": "1231-01-ferry-kadikoy",
+          "startTime": "09:00",
+          "title": "Traversare cu feribotul spre Kadıköy",
+          "transport": {
+            "mode": "ferry",
+            "durationMinutes": 25
+          }
+        },
+        {
+          "itemId": "1231-02-kadikoy",
+          "startTime": "09:30",
+          "title": "Kadıköy · piețe, street art, librării și cafenele",
+          "locationId": "istanbul-kadikoy",
+          "progress": true,
+          "durationMinutes": 150
+        },
+        {
+          "itemId": "1231-03-turkish-brunch",
+          "startTime": "10:00",
+          "title": "Brunch turcesc în Kadıköy",
+          "locationId": "istanbul-kadikoy",
+          "progress": true,
+          "durationMinutes": 75
+        },
+        {
+          "itemId": "1231-04-back-europe",
+          "startTime": "12:15",
+          "title": "Întoarcere spre partea europeană",
+          "transport": {
+            "mode": "ferry",
+            "durationMinutes": 25
+          }
+        },
+        {
+          "itemId": "1231-05-pierre-loti",
+          "startTime": "14:00",
+          "title": "Pierre Loti Hill · panoramă asupra Cornului de Aur",
+          "locationId": "istanbul-pierre-loti",
+          "progress": true,
+          "durationMinutes": 60
+        },
+        {
+          "itemId": "1231-06-shopping-prep",
+          "startTime": "16:00",
+          "title": "Timp liber, cumpărături și pregătire pentru seara de Revelion",
+          "durationMinutes": 120
+        },
+        {
+          "itemId": "1231-07-nye-cruise",
+          "startTime": "20:00",
+          "title": "OPȚIONAL · Croazieră de Revelion pe Bosfor. Transfer hotel ~20:00, îmbarcare ~21:00, final ~02:45–03:00, revenire la hotel ~04:00. Cost comunicat: 110 EUR/persoană, cash în autocar.",
+          "locationId": "istanbul-bosphorus-cruise",
+          "progress": true,
+          "durationMinutes": 420
+        },
+        {
+          "itemId": "1231-08-nye-free",
+          "startTime": "20:00",
+          "title": "Alternativă: seară liberă de Revelion, fără croazieră",
+          "durationMinutes": 240
+        }
+      ]
+    },
+    {
+      "date": "2027-01-01",
+      "title": "Ziua 4 · Grand Bazaar, moschei și timp liber",
+      "items": [
+        {
+          "itemId": "0101-01-grand-bazaar",
+          "startTime": "10:30",
+          "title": "Grand Bazaar · explorare și cumpărături",
+          "locationId": "istanbul-grand-bazaar",
+          "progress": true,
+          "durationMinutes": 90
+        },
+        {
+          "itemId": "0101-02-rustem-pasha",
+          "startTime": "12:15",
+          "title": "Rüstem Paşa Mosque",
+          "locationId": "istanbul-rustem-pasha-mosque",
+          "progress": true,
+          "durationMinutes": 30
+        },
+        {
+          "itemId": "0101-03-local-food",
+          "startTime": "13:00",
+          "title": "Degustări și prânz cu preparate locale în zona Eminönü",
+          "locationId": "istanbul-spice-bazaar",
+          "progress": true,
+          "durationMinutes": 75
+        },
+        {
+          "itemId": "0101-04-istanbul-modern",
+          "startTime": "14:30",
+          "title": "OPȚIONAL · Istanbul Modern",
+          "locationId": "istanbul-istanbul-modern",
+          "progress": true,
+          "durationMinutes": 90
+        },
+        {
+          "itemId": "0101-05-free-time",
+          "startTime": "16:15",
+          "title": "Timp liber și cină",
+          "durationMinutes": 150
+        }
+      ]
+    },
+    {
+      "date": "2027-01-02",
+      "title": "Ziua 5 · Ultimele ore în Istanbul și plecare spre București",
+      "items": [
+        {
+          "itemId": "0102-01-breakfast-checkout",
+          "startTime": "08:00",
+          "title": "Mic dejun, check-out și depozitarea bagajelor la recepție",
+          "durationMinutes": 90
+        },
+        {
+          "itemId": "0102-02-arasta-bazaar",
+          "startTime": "10:00",
+          "title": "Arasta Bazaar · ultime cumpărături",
+          "locationId": "istanbul-arasta-bazaar",
+          "progress": true,
+          "durationMinutes": 45
+        },
+        {
+          "itemId": "0102-03-bosphorus-kadikoy",
+          "startTime": "11:00",
+          "title": "Timp liber pentru masă în zona Bosforului / Kadıköy",
+          "locationId": "istanbul-kadikoy",
+          "progress": true,
+          "durationMinutes": 90
+        },
+        {
+          "itemId": "0102-04-yeni-cami",
+          "startTime": "13:00",
+          "title": "Plimbare pe waterfront sau vizită la Yeni Cami",
+          "locationId": "istanbul-yeni-cami",
+          "progress": true,
+          "durationMinutes": 45
+        },
+        {
+          "itemId": "0102-05-return-hotel",
+          "startTime": "15:00",
+          "title": "Revenire la hotel, recuperare bagaje și pregătire de plecare",
+          "durationMinutes": 60
+        },
+        {
+          "itemId": "0102-06-depart-istanbul",
+          "startTime": "21:00",
+          "title": "Plecare autocar din Istanbul spre București, cel târziu la 21:00",
+          "transport": {
+            "mode": "bus",
+            "durationMinutes": 600
+          }
+        }
+      ]
+    },
+    {
+      "date": "2027-01-03",
+      "title": "Sosire în București",
+      "items": [
+        {
+          "itemId": "0103-01-arrival-bucharest",
+          "startTime": "08:00",
+          "title": "Sosire estimativă în București. Ora exactă depinde de trafic și formalități.",
+          "locationId": "istanbul-monumentul-eroilor-patriei",
+          "progress": true,
+          "durationMinutes": 30
+        }
+      ]
+    }
+  ],
+  "journey": {
+    "departureDate": "2026-12-28",
+    "destinationArrivalDate": "2026-12-29"
+  }
+}

@@ -9,12 +9,18 @@
       "id": "halkidiki-2026",
       "file": "./itineraries/halkidiki-2026.json",
       "name": "Halkidiki 2026"
+    },
+    {
+      "id": "istanbul-2026-2027",
+      "file": "./itineraries/istanbul-2026-2027.json",
+      "name": "Istanbul Revelion 2026/2027"
     }
   ],
   "cities": [
     "./cities/montreal.json",
     "./cities/quebec-city.json",
     "./cities/halkidiki.json",
-    "./cities/thessaloniki.json"
+    "./cities/thessaloniki.json",
+    "./cities/istanbul.json"
   ]
 }
