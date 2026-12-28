@@ -203,7 +203,31 @@ Optional:
 - `durationMinutes: positive integer`
 - `progress: true`
 
-`progress` is omitted for informational items. `progress: false` is not allowed.
+#### Activity Item
+
+An Activity Item is a scheduled time block without a location reference or
+transport details.
+
+```json
+{
+  "itemId": "istanbul-break-01",
+  "startTime": "13:00",
+  "title": "Timp liber",
+  "durationMinutes": 60,
+  "progress": true
+}
+```
+
+Required:
+
+- `itemId: string`
+- `startTime: HH:mm`
+- `title: string`
+
+Optional:
+
+- `durationMinutes: positive integer`
+- `progress: true`
 
 #### Transport Item
 
@@ -234,7 +258,7 @@ Optional:
 - `transport.flightStatusUrl: valid external URL`, only when `transport.mode` is
   `flight`
 
-Transport items never have `locationId` or `progress`.
+Transport items never have `locationId`. They may have `progress: true`.
 
 Allowed transport modes are strictly:
 
@@ -247,7 +271,11 @@ tram
 taxi
 car
 flight
+ferry
 ```
+
+`progress` is optional on all three item types. When it is `true`, the user can
+mark that item DONE or SKIP. `progress: false` is not allowed.
 
 The DATA may omit distance/duration when the source guide provides a range, a qualitative value, or no numeric value. The application must not invent a midpoint or derive a value.
 

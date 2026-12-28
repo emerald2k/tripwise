@@ -385,6 +385,43 @@ describe('day item presentation', () => {
     expect(timelineItem.querySelector('.item-actions')).toBeNull()
   })
 
+  it('renders generic activities and ferry transport from Istanbul DATA', () => {
+    localStorage.setItem('tripwise.activeItineraryId', 'istanbul-2026-2027')
+    render(
+      <MemoryRouter initialEntries={['/day/2026-12-31']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Timp liber, cumpărături și pregătire pentru seara de Revelion',
+      }),
+    ).toBeVisible()
+    const ferry = screen
+      .getByRole('heading', { name: 'Traversare cu feribotul spre Kadıköy' })
+      .closest('.timeline-item') as HTMLElement
+    expect(within(ferry).getByText(/ferry/)).toBeVisible()
+  })
+
+  it.each([
+    ['canada-2026', '2026-09-04', 'Notre-Dame Basilica'],
+    ['halkidiki-2026', '2026-09-06', 'White Tower'],
+  ])(
+    'keeps legacy itinerary %s visible after the DATA schema extension',
+    (itineraryId, date, locationName) => {
+      localStorage.setItem('tripwise.activeItineraryId', itineraryId)
+      const view = render(
+        <MemoryRouter initialEntries={[`/day/${date}`]}>
+          <App />
+        </MemoryRouter>,
+      )
+
+      expect(screen.getByRole('heading', { name: locationName })).toBeVisible()
+      view.unmount()
+    },
+  )
+
   it('renders visit duration without changing the timeline item', () => {
     renderDay()
 

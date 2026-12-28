@@ -1,0 +1,278 @@
+{
+  "cityId": "istanbul",
+  "name": "Istanbul",
+  "locations": [
+    {
+      "locationId": "istanbul-monumentul-eroilor-patriei",
+      "name": "Monumentul Eroilor Patriei",
+      "category": "other",
+      "address": "Șoseaua Panduri, București, România",
+      "description": "Punctul de întâlnire pentru plecarea autocarului din București, 28 decembrie 2026, ora 21:30.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Monumentul%20Eroilor%20Patriei%2C%20%C8%98oseaua%20Panduri%2C%20Bucure%C8%99ti%2C%20Rom%C3%A2nia"
+    },
+    {
+      "locationId": "istanbul-sultanahmet-square",
+      "name": "Sultanahmet Square",
+      "category": "other",
+      "address": "Sultanahmet, 34122 Fatih/İstanbul, Türkiye",
+      "description": "Piața centrală a peninsulei istorice, punct de plecare pentru vizitarea principalelor monumente.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Sultanahmet%20Square%2C%20Sultanahmet%2C%2034122%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-blue-mosque",
+      "name": "Blue Mosque (Sultan Ahmed Mosque)",
+      "category": "attraction",
+      "address": "Binbirdirek, At Meydanı Cd No:10, 34122 Fatih/İstanbul, Türkiye",
+      "description": "Moschee imperială otomană, reper arhitectural major în zona Sultanahmet.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Blue%20Mosque%20%28Sultan%20Ahmed%20Mosque%29%2C%20Binbirdirek%2C%20At%20Meydan%C4%B1%20Cd%20No%3A10%2C%2034122%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-wilhelm-ii-fountain",
+      "name": "German Fountain (Wilhelm II Fountain)",
+      "category": "attraction",
+      "address": "At Meydanı, Sultanahmet, Fatih/İstanbul, Türkiye",
+      "description": "Fântână istorică din piața Sultanahmet, în apropierea Hipodromului.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=German%20Fountain%20%28Wilhelm%20II%20Fountain%29%2C%20At%20Meydan%C4%B1%2C%20Sultanahmet%2C%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-hippodrome",
+      "name": "Hippodrome of Constantinople",
+      "category": "attraction",
+      "address": "At Meydanı, Sultanahmet, Fatih/İstanbul, Türkiye",
+      "description": "Fosta arenă ceremonială bizantină, astăzi piață publică cu monumente istorice.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hippodrome%20of%20Constantinople%2C%20At%20Meydan%C4%B1%2C%20Sultanahmet%2C%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-basilica-cistern",
+      "name": "Basilica Cistern",
+      "category": "attraction",
+      "address": "Alemdar, Yerebatan Cd. 1/3, 34110 Fatih/İstanbul, Türkiye",
+      "description": "Cisternă subterană bizantină, una dintre atracțiile istorice importante ale peninsulei.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Basilica%20Cistern%2C%20Alemdar%2C%20Yerebatan%20Cd.%201/3%2C%2034110%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-spice-bazaar",
+      "name": "Spice Bazaar (Mısır Çarşısı)",
+      "category": "attraction",
+      "address": "Rüstem Paşa, Erzak Ambarı Sok. No:92, 34116 Fatih/İstanbul, Türkiye",
+      "description": "Bazar istoric cunoscut pentru mirodenii, dulciuri, ceaiuri și produse locale.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Spice%20Bazaar%20%28M%C4%B1s%C4%B1r%20%C3%87ar%C5%9F%C4%B1s%C4%B1%29%2C%20R%C3%BCstem%20Pa%C5%9Fa%2C%20Erzak%20Ambar%C4%B1%20Sok.%20No%3A92%2C%2034116%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-eminonu-pier",
+      "name": "Eminönü Ferry Terminal",
+      "category": "station",
+      "address": "Rüstem Paşa, Eminönü, 34116 Fatih/İstanbul, Türkiye",
+      "description": "Zonă de debarcadere pentru feriboturi și punct de conexiune pentru traversări pe Bosfor și Cornul de Aur.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Emin%C3%B6n%C3%BC%20Ferry%20Terminal%2C%20R%C3%BCstem%20Pa%C5%9Fa%2C%20Emin%C3%B6n%C3%BC%2C%2034116%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-bosphorus-cruise",
+      "name": "Bosphorus Cruise",
+      "category": "activity",
+      "address": "Eminönü Ferry Terminal, Fatih/İstanbul, Türkiye",
+      "description": "Croazieră pe Bosfor. Itinerariul menționează o croazieră la apus; operatorul și ora exactă nu sunt confirmate.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Bosphorus%20Cruise%2C%20Emin%C3%B6n%C3%BC%20Ferry%20Terminal%2C%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-karakoy",
+      "name": "Karaköy",
+      "category": "other",
+      "address": "Karaköy, Beyoğlu/İstanbul, Türkiye",
+      "description": "Cartier de pe malul Cornului de Aur, cu restaurante, cafenele și legături pietonale spre Galata.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Karak%C3%B6y%2C%20Karak%C3%B6y%2C%20Beyo%C4%9Flu/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-hagia-sophia",
+      "name": "Hagia Sophia (Ayasofya)",
+      "category": "attraction",
+      "address": "Sultan Ahmet, Ayasofya Meydanı No:1, 34122 Fatih/İstanbul, Türkiye",
+      "description": "Monument emblematic al Istanbulului, cu straturi istorice bizantine și otomane.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hagia%20Sophia%20%28Ayasofya%29%2C%20Sultan%20Ahmet%2C%20Ayasofya%20Meydan%C4%B1%20No%3A1%2C%2034122%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-topkapi-palace",
+      "name": "Topkapı Palace",
+      "category": "attraction",
+      "address": "Cankurtaran, 34122 Fatih/İstanbul, Türkiye",
+      "description": "Fostul palat imperial otoman, situat pe promontoriul istoric al peninsulei.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Topkap%C4%B1%20Palace%2C%20Cankurtaran%2C%2034122%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-gulhane-park",
+      "name": "Gülhane Park",
+      "category": "attraction",
+      "address": "Cankurtaran, Kennedy Cd., 34122 Fatih/İstanbul, Türkiye",
+      "description": "Parc istoric între Topkapı și zona Sirkeci, potrivit pentru o plimbare.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=G%C3%BClhane%20Park%2C%20Cankurtaran%2C%20Kennedy%20Cd.%2C%2034122%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-suleymaniye-mosque",
+      "name": "Süleymaniye Mosque",
+      "category": "attraction",
+      "address": "Süleymaniye, Prof. Sıddık Sami Onar Cd. No:1, 34116 Fatih/İstanbul, Türkiye",
+      "description": "Moschee imperială proiectată de Mimar Sinan, cu panoramă asupra Cornului de Aur.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=S%C3%BCleymaniye%20Mosque%2C%20S%C3%BCleymaniye%2C%20Prof.%20S%C4%B1dd%C4%B1k%20Sami%20Onar%20Cd.%20No%3A1%2C%2034116%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-galata-bridge",
+      "name": "Galata Bridge",
+      "category": "other",
+      "address": "Kemankeş Karamustafa Paşa, Galata Köprüsü, Beyoğlu/İstanbul, Türkiye",
+      "description": "Pod pietonal și rutier peste Cornul de Aur, cu priveliști spre orașul vechi și Galata.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Galata%20Bridge%2C%20Kemanke%C5%9F%20Karamustafa%20Pa%C5%9Fa%2C%20Galata%20K%C3%B6pr%C3%BCs%C3%BC%2C%20Beyo%C4%9Flu/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-galata-tower",
+      "name": "Galata Tower",
+      "category": "attraction",
+      "address": "Bereketzade, Galata Kulesi, 34421 Beyoğlu/İstanbul, Türkiye",
+      "description": "Turn medieval și reper al cartierului Galata.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Galata%20Tower%2C%20Bereketzade%2C%20Galata%20Kulesi%2C%2034421%20Beyo%C4%9Flu/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-istiklal-avenue",
+      "name": "İstiklal Avenue",
+      "category": "other",
+      "address": "İstiklal Cd., Beyoğlu/İstanbul, Türkiye",
+      "description": "A arteră pietonală comercială și culturală din Beyoğlu, cu pasaje, magazine și cafenele.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=%C4%B0stiklal%20Avenue%2C%20%C4%B0stiklal%20Cd.%2C%20Beyo%C4%9Flu/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-taksim-square",
+      "name": "Taksim Square",
+      "category": "other",
+      "address": "Gümüşsuyu, 34435 Beyoğlu/İstanbul, Türkiye",
+      "description": "Piață centrală și nod de transport în partea europeană modernă a orașului.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Taksim%20Square%2C%20G%C3%BCm%C3%BC%C5%9Fsuyu%2C%2034435%20Beyo%C4%9Flu/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-kadikoy",
+      "name": "Kadıköy",
+      "category": "other",
+      "address": "Caferağa, Kadıköy/İstanbul, Türkiye",
+      "description": "Cartier animat de pe partea asiatică, cu piețe, cafenele, librării, street art și restaurante.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kad%C4%B1k%C3%B6y%2C%20Cafera%C4%9Fa%2C%20Kad%C4%B1k%C3%B6y/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-kadikoy-ferry-terminal",
+      "name": "Kadıköy Ferry Terminal",
+      "category": "station",
+      "address": "Rıhtım Cad., Caferağa, Kadıköy/İstanbul, Türkiye",
+      "description": "Terminal de feriboturi pentru traversarea între partea asiatică și cea europeană.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Kad%C4%B1k%C3%B6y%20Ferry%20Terminal%2C%20R%C4%B1ht%C4%B1m%20Cad.%2C%20Cafera%C4%9Fa%2C%20Kad%C4%B1k%C3%B6y/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-pierre-loti",
+      "name": "Pierre Loti Hill",
+      "category": "attraction",
+      "address": "Eyüp Merkez, İdris Köşkü Cd., 34050 Eyüpsultan/İstanbul, Türkiye",
+      "description": "Punct panoramic deasupra Cornului de Aur, accesibil și cu telecabina.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Pierre%20Loti%20Hill%2C%20Ey%C3%BCp%20Merkez%2C%20%C4%B0dris%20K%C3%B6%C5%9Fk%C3%BC%20Cd.%2C%2034050%20Ey%C3%BCpsultan/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-grand-bazaar",
+      "name": "Grand Bazaar (Kapalıçarşı)",
+      "category": "attraction",
+      "address": "Beyazıt, Kalpakçılar Cd. No:22, 34126 Fatih/İstanbul, Türkiye",
+      "description": "Bazar acoperit istoric, cu galerii comerciale și meșteșuguri.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Grand%20Bazaar%20%28Kapal%C4%B1%C3%A7ar%C5%9F%C4%B1%29%2C%20Beyaz%C4%B1t%2C%20Kalpak%C3%A7%C4%B1lar%20Cd.%20No%3A22%2C%2034126%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-rustem-pasha-mosque",
+      "name": "Rüstem Paşa Mosque",
+      "category": "attraction",
+      "address": "Hasırcılar Cd. No:62, 34116 Fatih/İstanbul, Türkiye",
+      "description": "Moschee otomană renumită pentru decorul interior cu plăci İznik.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=R%C3%BCstem%20Pa%C5%9Fa%20Mosque%2C%20Has%C4%B1rc%C4%B1lar%20Cd.%20No%3A62%2C%2034116%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-istanbul-modern",
+      "name": "Istanbul Modern",
+      "category": "attraction",
+      "address": "Kılıçali Paşa, Tophane İskelesi Cd. No:1/1, 34433 Beyoğlu/İstanbul, Türkiye",
+      "description": "Muzeu de artă modernă. Apare în program ca opțiune, nu ca vizită obligatorie.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Istanbul%20Modern%2C%20K%C4%B1l%C4%B1%C3%A7ali%20Pa%C5%9Fa%2C%20Tophane%20%C4%B0skelesi%20Cd.%20No%3A1/1%2C%2034433%20Beyo%C4%9Flu/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-arasta-bazaar",
+      "name": "Arasta Bazaar",
+      "category": "other",
+      "address": "Sultan Ahmet, Mimar Mehmet Ağa Cd., 34122 Fatih/İstanbul, Türkiye",
+      "description": "Mic bazar comercial în zona Sultanahmet, potrivit pentru cumpărături înainte de plecare.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Arasta%20Bazaar%2C%20Sultan%20Ahmet%2C%20Mimar%20Mehmet%20A%C4%9Fa%20Cd.%2C%2034122%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-yeni-cami",
+      "name": "New Mosque (Yeni Cami)",
+      "category": "attraction",
+      "address": "Rüstem Paşa, Yeni Cami Cd. No:3, 34116 Fatih/İstanbul, Türkiye",
+      "description": "Moschee istorică din zona Eminönü, lângă Spice Bazaar și malul Cornului de Aur.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=New%20Mosque%20%28Yeni%20Cami%29%2C%20R%C3%BCstem%20Pa%C5%9Fa%2C%20Yeni%20Cami%20Cd.%20No%3A3%2C%2034116%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-yenikapi",
+      "name": "Yenikapı Transport Hub",
+      "category": "station",
+      "address": "Yenikapı, 34096 Fatih/İstanbul, Türkiye",
+      "description": "Nod de transport cu conexiuni de metrou și Marmaray; relevant în funcție de hotelul repartizat.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Yenikap%C4%B1%20Transport%20Hub%2C%20Yenikap%C4%B1%2C%2034096%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-yenimahalle-marmaray",
+      "name": "Yenimahalle Marmaray Station",
+      "category": "station",
+      "address": "Yenimahalle, Bakırköy/İstanbul, Türkiye",
+      "description": "Stație Marmaray menționată ca reper de transport pentru zona Business Life Hotel Bakırköy.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Yenimahalle%20Marmaray%20Station%2C%20Yenimahalle%2C%20Bak%C4%B1rk%C3%B6y/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-business-life-hotel",
+      "name": "Business Life Hotel Bakırköy",
+      "category": "hotel",
+      "address": "Sakızağacı Mah., Havlucular Sk. No:3, 34142 Bakırköy/İstanbul, Türkiye",
+      "description": "Hotel posibil pentru grup, menționat în informarea organizatorului. Repartizarea efectivă a autocarului nu este confirmată.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Business%20Life%20Hotel%20Bak%C4%B1rk%C3%B6y%2C%20Sak%C4%B1za%C4%9Fac%C4%B1%20Mah.%2C%20Havlucular%20Sk.%20No%3A3%2C%2034142%20Bak%C4%B1rk%C3%B6y/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-buyuk-levent-hotel",
+      "name": "Hotel Büyük Levent",
+      "category": "hotel",
+      "address": "İstanbul, Türkiye",
+      "description": "Hotel posibil menționat în informarea organizatorului. Adresa exactă și repartizarea nu sunt confirmate.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Hotel%20B%C3%BCy%C3%BCk%20Levent%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-alpinn-hotel-due",
+      "name": "Alpinn Hotel Due",
+      "category": "hotel",
+      "address": "İstanbul, Türkiye",
+      "description": "Hotel posibil menționat în informarea organizatorului. Adresa exactă și repartizarea nu sunt confirmate.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Alpinn%20Hotel%20Due%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-marmaray-hotel",
+      "name": "Marmaray Hotel",
+      "category": "hotel",
+      "address": "İstanbul, Türkiye",
+      "description": "Hotel posibil menționat în informarea organizatorului. Adresa exactă și repartizarea nu sunt confirmate.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Marmaray%20Hotel%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-mays-otel",
+      "name": "Mays Otel",
+      "category": "hotel",
+      "address": "İstanbul, Türkiye",
+      "description": "Hotel posibil menționat în informarea organizatorului. Adresa exactă și repartizarea nu sunt confirmate.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Mays%20Otel%2C%20%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    },
+    {
+      "locationId": "istanbul-avrasya-port-hotel",
+      "name": "Avrasya Port Hotel",
+      "category": "hotel",
+      "address": "Aksaray Mah. Küçük Langa Aralığı Cad. No:9, 34096 Fatih/İstanbul, Türkiye",
+      "description": "Hotel posibil menționat în informarea organizatorului. Adresa este publicată pe site-ul oficial; repartizarea grupului nu este confirmată.",
+      "googleMapsUrl": "https://www.google.com/maps/search/?api=1&query=Avrasya%20Port%20Hotel%2C%20Aksaray%20Mah.%20K%C3%BC%C3%A7%C3%BCk%20Langa%20Aral%C4%B1%C4%9F%C4%B1%20Cad.%20No%3A9%2C%2034096%20Fatih/%C4%B0stanbul%2C%20T%C3%BCrkiye"
+    }
+  ]
+}

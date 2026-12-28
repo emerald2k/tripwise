@@ -233,6 +233,53 @@ describe('Phase 3 itinerary selection', () => {
     ).toBeNull()
   })
 
+  it('supports DONE and SKIP on location, activity, and transport items', () => {
+    const day = itineraryAlpha.days[0] as unknown as {
+      items: Array<Record<string, unknown>>
+    }
+    const originalItems = day.items
+    day.items = [
+      ...originalItems,
+      {
+        itemId: 'alpha-activity',
+        startTime: '20:00',
+        title: 'Free time',
+        durationMinutes: 60,
+        progress: true,
+      },
+      {
+        itemId: 'alpha-ferry',
+        startTime: '21:00',
+        title: 'Tracked ferry',
+        transport: { mode: 'ferry', durationMinutes: 25 },
+        progress: true,
+      },
+    ]
+    localStorage.setItem('tripwise.activeItineraryId', 'alpha')
+
+    const view = render(
+      <MemoryRouter initialEntries={['/day/2026-09-10']}>
+        <App />
+      </MemoryRouter>,
+    )
+
+    try {
+      for (const title of ['Alpha place', 'Free time', 'Tracked ferry']) {
+        const card = screen
+          .getByRole('heading', { name: title })
+          .closest('article') as HTMLElement
+        fireEvent.click(within(card).getByRole('button', { name: 'DONE' }))
+        expect(within(card).getByRole('button', { name: 'UNDO' })).toBeVisible()
+        fireEvent.click(within(card).getByRole('button', { name: 'UNDO' }))
+        fireEvent.click(within(card).getByRole('button', { name: 'SKIP' }))
+        expect(within(card).getByRole('button', { name: 'UNDO' })).toBeVisible()
+      }
+    } finally {
+      view.unmount()
+      day.items = originalItems
+    }
+  })
+
   it('does not give progress-disabled locations progress controls', () => {
     localStorage.setItem('tripwise.activeItineraryId', 'alpha')
     render(
@@ -683,6 +730,8 @@ describe('Phase 3 itinerary selection', () => {
   })
 
   it('marks first and last itinerary days without marking middle semantics', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 8, 10, 12, 0))
     localStorage.setItem('tripwise.activeItineraryId', 'alpha')
     render(
       <MemoryRouter initialEntries={['/days']}>
@@ -724,6 +773,8 @@ describe('Phase 3 itinerary selection', () => {
   })
 
   it('uses one combined indicator for a single-day itinerary', () => {
+    vi.useFakeTimers()
+    vi.setSystemTime(new Date(2026, 8, 10, 12, 0))
     localStorage.setItem('tripwise.activeItineraryId', 'beta')
     render(
       <MemoryRouter initialEntries={['/days']}>
